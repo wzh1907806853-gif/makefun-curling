@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curling Clash — Championship End</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">MAKE.FUN BOUNTY ENTRY</p>
+      <h1>Curling Clash</h1>
+      <p class="subtitle">One complete championship end. Out-draw, out-curl and out-sweep the AI.</p>
+    </div>
+    <div class="scoreboard" aria-label="Scoreboard">
+      <div class="team red"><span>YOU</span><strong id="scoreYou">0</strong><small id="stonesYou">8 stones</small></div>
+      <div class="versus">END<br><b>1</b></div>
+      <div class="team blue"><span>AI</span><strong id="scoreAi">0</strong><small id="stonesAi">8 stones</small></div>
+    </div>
+  </header>
+
+  <section class="layout">
+    <div class="rink-wrap">
+      <canvas id="game" width="1280" height="800" aria-label="Curling rink"></canvas>
+      <div id="banner" class="banner hidden"></div>
+    </div>
+
+    <aside class="panel">
+      <div class="status-card">
+        <span class="label">MATCH STATUS</span>
+        <h2 id="status">Your throw</h2>
+        <p id="hint">Drag on the ice to aim, set power and curl, then release the stone.</p>
+        <div class="turn-dots" id="turnDots"></div>
+      </div>
+
+      <label class="control">
+        <span>Aim angle <b id="angleValue">0°</b></span>
+        <input id="angle" type="range" min="-14" max="14" step="0.1" value="0">
+        <small>Left / right arrows also adjust aim.</small>
+      </label>
+
+      <label class="control">
+        <span>Delivery power <b id="powerValue">62%</b></span>
+        <input id="power" type="range" min="20" max="100" step="1" value="62">
+        <div class="meter"><i id="powerMeter"></i></div>
+        <small>About 58–66% usually reaches the house.</small>
+      </label>
+
+      <label class="control">
+        <span>Curl / rotation <b id="curlValue">0</b></span>
+        <input id="curl" type="range" min="-100" max="100" step="1" value="18">
+        <small>Negative curls left, positive curls right. Sweeping straightens the path.</small>
+      </label>
+
+      <button id="throwBtn" class="primary">🥌 Throw stone</button>
+      <button id="sweepBtn" class="sweep" disabled>🧹 Hold to sweep <kbd>Space</kbd></button>
+      <button id="restartBtn" class="ghost">↻ Restart end</button>
+
+      <div class="rules">
+        <h3>How scoring works</h3>
+        <p>Each side throws 8 stones. Only the team with the stone closest to the button scores — one point for every one of its stones inside the house that is closer than the opponent’s best stone.</p>
+        <p>Stones stopping before the hog line or crossing the back line are removed. Sweep while your stone slides to make it travel farther and curl less.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
